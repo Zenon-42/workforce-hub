@@ -1,0 +1,49 @@
+{
+  "name": "workforce-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "cds-serve",
+    "deploy": "cds deploy",
+    "watch": "cds deploy && cds watch",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@sap/cds": "^10"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db.sqlite"
+        }
+      }
+    },
+    "[development]": {
+      "requires": {
+        "auth": {
+          "kind": "mocked",
+          "users": {
+            "approver": {
+              "password": "approver",
+              "roles": [
+                "Approver"
+              ]
+            },
+            "learner": {
+              "password": "learner",
+              "roles": [
+                "Employee"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
